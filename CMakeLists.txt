@@ -23,9 +23,9 @@ elseif (UNIX)
 elseif (WIN32)
     set(XMP_PLATFORM_SHORT "win")
     list(APPEND XMP_DEFINITIONS "-DWIN_ENV=1")
-    list(APPEND XMP_DEFINITIONS "-DNOMINMAX=1")
-    list(APPEND XMP_DEFINITIONS "-DUNICODE=1")
-    list(APPEND XMP_DEFINITIONS "-D_UNICODE=1")
+    # list(APPEND XMP_DEFINITIONS "-DNOMINMAX=1")
+    # list(APPEND XMP_DEFINITIONS "-DUNICODE=1")
+    # list(APPEND XMP_DEFINITIONS "-D_UNICODE=1")
 endif()
 if (BUILD_SHARED_LIBS)
     list(APPEND XMP_DEFINITIONS "-DXMP_StaticBuild=0")
@@ -43,10 +43,10 @@ set(XMPROOT_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 set(XMP_INSTALL_INCLUDE_DIR include/xmp)
 
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/XMPCore)
-add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/XMPFiles)
+# add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/XMPFiles)
 
 target_compile_definitions(XMPCore PUBLIC ${XMP_DEFINITIONS})
-target_compile_definitions(XMPFiles PUBLIC ${XMP_DEFINITIONS})
+# target_compile_definitions(XMPFiles PUBLIC ${XMP_DEFINITIONS})
 
 # # Install public headers
 
